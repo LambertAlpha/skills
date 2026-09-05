@@ -1,6 +1,6 @@
 ---
 name: teaching-from-origins
-description: Use when explaining a formula, loss function, algorithm, or technical method and the learner needs to know why it has this shape, not just what it says — "explain DPO", "why is there a log here", "walk me through the derivation", "I don't get this equation", 讲讲这个公式, 为什么要这样定义, 推导一下. Also for reading a paper's method section to locate its load-bearing assumptions. Keywords: genetic method, motivated derivation, first-principles teaching.
+description: "Use when explaining a formula, loss function, algorithm, or technical method and the learner needs to know why it has this shape, not just what it says — 'explain DPO', 'why is there a log here', 'walk me through the derivation', 'I don't get this equation', 讲讲这个公式, 为什么要这样定义, 推导一下. Also for reading a paper's method section to locate its load-bearing assumptions. Keywords: genetic method, motivated derivation, first-principles teaching."
 user-invocable: true
 argument-hint: "<formula, method, or concept to explain>"
 ---
