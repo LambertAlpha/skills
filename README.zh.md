@@ -8,22 +8,22 @@
 
 拿 Karger 的最小割算法来说，选哪个取决于你现在卡在哪儿。
 
-| 我会怎么问 | 用哪个 Skill |
-| --- | --- |
-| 「图论基础跳过吧。拿一张四个顶点的图，带我走一遍第一次收缩。」 | [Study Tutor](./study-tutor/SKILL.md) |
-| 「证明我每一行都看得懂，可我怎么会想到第一步先给边数找个下界？」 | [Teaching from Origins](./teaching-from-origins/SKILL.md) |
-| 「考考我这个证明，一次问一道，等我答完。」 | [Socratic Tutor](./socratic-tutor/SKILL.md) |
+| 什么时候用 | 选哪个 Skill | 我会怎么问 |
+| --- | --- | --- |
+| 复习时大部分都懂，只想在卡住的地方慢下来。 | [Study Tutor](./study-tutor/SKILL.md) | 「图论基础跳过吧。拿一张四个顶点的图，带我做一次边收缩。」 |
+| 照着答案看，每一步都懂，换我自己却想不到这个思路。 | [Teaching from Origins](./teaching-from-origins/SKILL.md) | 「我怎么会想到先给边数找个下界？」 |
+| 合上书，想试试自己能不能把道理讲清楚。 | [Socratic Tutor](./socratic-tutor/SKILL.md) | 「考考我这个证明，一次问一道，等我答完。」 |
 
 Socratic Tutor 改自[简街（Jane Street）的原版](https://github.com/janestreet/agent_skills/tree/45a7e47ad18b692e0df94df5619bc38b482f3d51/socratic-tutor)。我调整了中英文触发词，加了主题提示。说「讲讲」时先讲，等我明确说「考我」才开始提问。教学流程沿用简街原版。[MIT 许可](./socratic-tutor/LICENSE.md)
 
 ## 我还常问这四个问题
 
-| 我会怎么问 | 用哪个 Skill |
-| --- | --- |
-| 「周五就截止申请了。我今天就得想清楚拿到 offer 去不去吗？」 | [Decision Review](./decision-review/SKILL.md) |
-| 「这事我写过好几次了，哪篇笔记里是我现在的打算？」 | [Telos](./telos/SKILL.md) |
-| 「同一个问题，小红书、X 和 Reddit 上的人分别怎么说？」 | [TikHub Social Research](./tikhub-social-research/SKILL.md) |
-| 「网站有一栏搬家了。拿旧书签试试，三个语言版本还能找到它吗？」 | [ego-browser](./ego-browser/SKILL.md) |
+| 什么时候用 | 选哪个 Skill | 我会怎么问 |
+| --- | --- | --- |
+| 几条路都说得通，想弄清什么证据会让我改主意。 | [Decision Review](./decision-review/SKILL.md) | 「周五就截止申请了。我今天就得想清楚拿到 offer 去不去吗？」 |
+| 计划改过几次，希望新对话能接着最新的笔记往下聊。 | [Telos](./telos/SKILL.md) | 「这事我写过好几次了，哪篇笔记里是我现在的打算？」 |
+| 想比较不同社区的一手经历，也想回到原帖核实细节。 | [TikHub Social Research](./tikhub-social-research/SKILL.md) | 「同一个问题，小红书、X 和 Reddit 上的人分别怎么说？」 |
+| 网站改版后，想从访客的角度把常用操作走一遍。 | [ego-browser](./ego-browser/SKILL.md) | 「网站有一栏搬家了。拿旧书签试试，三个语言版本还能找到它吗？」 |
 
 做重大选择时，我喜欢想想每条路上一个普通的星期二。那天我跟谁一起工作？时间由谁安排？趁还有机会去求证，先写下一句话。
 

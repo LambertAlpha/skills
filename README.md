@@ -8,22 +8,22 @@ During finals, the two things I said most were “Keep going” and “Wait, how
 
 Take Karger’s minimum cut algorithm. Which part would you like help with?
 
-| I’d ask | Skill |
-| --- | --- |
-| “Skip the graph review. Walk me through the first contraction with four vertices.” | [Study Tutor](./study-tutor/SKILL.md) |
-| “I can follow the proof. How would I ever think to bound the number of edges first?” | [Teaching from Origins](./teaching-from-origins/SKILL.md) |
-| “Quiz me on the proof. One question at a time.” | [Socratic Tutor](./socratic-tutor/SKILL.md) |
+| When I use it | Skill | What I’d ask |
+| --- | --- | --- |
+| I’m reviewing a lecture and only need to slow down in a few places. | [Study Tutor](./study-tutor/SKILL.md) | “Skip the graph review. Walk me through the first contraction with four vertices.” |
+| I can follow a derivation, but I can’t see what led someone to try it. | [Teaching from Origins](./teaching-from-origins/SKILL.md) | “What would make me think of finding a lower bound on the number of edges?” |
+| I want to see how much I can explain with my notes closed. | [Socratic Tutor](./socratic-tutor/SKILL.md) | “Quiz me on the proof. One question at a time.” |
 
 I adapted [Jane Street’s Socratic Tutor](https://github.com/janestreet/agent_skills/tree/45a7e47ad18b692e0df94df5619bc38b482f3d51/socratic-tutor). I changed the trigger phrases and added a topic hint. It waits for an explicit request to practice, in English or Chinese. The teaching procedure is Jane Street’s. [MIT license](./socratic-tutor/LICENSE.md)
 
 ## Four other questions I keep asking
 
-| I’d ask | Skill |
-| --- | --- |
-| “Applications close Friday. Do I have to decide whether I’d take the offer yet?” | [Decision Review](./decision-review/SKILL.md) |
-| “I’ve written this down before. Which note has my current plan?” | [Telos](./telos/SKILL.md) |
-| “How do people talk about the same issue on Xiaohongshu, X, and Reddit?” | [TikHub Social Research](./tikhub-social-research/SKILL.md) |
-| “I moved a section on my site. Does the old bookmark still work in all three languages?” | [ego-browser](./ego-browser/SKILL.md) |
+| When I use it | Skill | What I’d ask |
+| --- | --- | --- |
+| I’m torn between options and want to know what evidence would change my mind. | [Decision Review](./decision-review/SKILL.md) | “Applications close Friday. Do I have to decide whether I’d take the offer yet?” |
+| My plans have changed and I want a new chat to pick up where my notes left off. | [Telos](./telos/SKILL.md) | “I’ve written this down before. Which note has my current plan?” |
+| I want to compare firsthand accounts and trace each one back to the original post. | [TikHub Social Research](./tikhub-social-research/SKILL.md) | “How do people talk about the same issue on Xiaohongshu, X, and Reddit?” |
+| I’ve changed a website and want to try it the way a visitor would. | [ego-browser](./ego-browser/SKILL.md) | “I moved a section on my site. Does the old bookmark still work in all three languages?” |
 
 For big decisions, I like to picture an ordinary Tuesday in each future. Who would I spend the day with? Who would set my schedule? Then I write one sentence while I still have time to check my assumptions.
 
