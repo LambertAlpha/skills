@@ -1,6 +1,6 @@
 ---
 name: telos
-description: "Use when planning, making a personal decision, or drafting in the user's voice depends on current facts, goals or preferences kept in their own notes. Resolve conflicting notes without copying a personal dossier into the conversation. Also for 结合我的目标、根据我的近况、按我的偏好. Skip generic questions and routine coding."
+description: "Find the relevant facts in notes the user has chosen for personal context. Use when plans, decisions, or writing depend on their current goals or preferences, as in “check my latest plans”, “根据我的近况”, “结合我的目标”, or “按我的偏好”. Skip routine coding and general questions."
 ---
 
 # Telos

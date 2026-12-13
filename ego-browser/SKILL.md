@@ -1,6 +1,6 @@
 ---
 name: ego-browser
-description: "A personal workflow for using the installed CitroLabs ego lite browser to inspect a page, verify a site change or navigate a multi-step browser task. Requires the local ego-browser command. Useful for 浏览网页、核对页面、检查上线效果."
+description: "Use the installed CitroLabs ego lite browser to inspect a web page, follow a user journey, or check a live site. Use for “test this bookmark”, “浏览网页”, “核对页面”, or “检查上线效果”. Requires the ego-browser command."
 ---
 
 # A workflow for ego lite

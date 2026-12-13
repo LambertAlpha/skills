@@ -1,83 +1,61 @@
 ---
 name: teaching-from-origins
-description: "Use when explaining a formula, loss function, algorithm, or technical method and the learner needs to know why it has this shape, not just what it says — 'explain DPO', 'why is there a log here', 'walk me through the derivation', 'I don't get this equation', 讲讲这个公式, 为什么要这样定义, 推导一下. Also for reading a paper's method section to locate its load-bearing assumptions. Keywords: genetic method, motivated derivation, first-principles teaching."
+description: "Reconstruct a formula, loss, or algorithm from the problem that motivates it. Use for “why a log here?”, “how would I think of the first step?”, “为什么这样定义”, “推导一下”, or “这一步是怎么想到的”. Also useful for checking assumptions in a paper’s method."
 user-invocable: true
 argument-hint: "<formula, method, or concept to explain>"
 ---
 
 # Teaching from Origins
 
-## Overview
+**Give each symbol a reason to exist before writing it down.** Use the learner’s language and the notation in their source material. If they want a quick definition, syntax help, or a short answer under time pressure, give it directly.
 
-Rebuild the concept the way it was forced into existence. Every symbol appears only after a concrete constraint demands it; every limitation is read off the final shape and becomes the next problem.
+## Rebuild the idea
 
-Lineage: genetic method (Toeplitz 1927), guided reinvention (Freudenthal), the try → fail → fix loop (Lakatos, *Proofs and Refutations*).
+1. Establish what the learner has and what is missing.
+2. Name one concrete problem they cannot solve yet.
+3. Try the most obvious approach.
+4. Show where it fails, ideally with small numbers or a counterexample.
+5. Identify the requirement that failure reveals.
+6. Introduce the smallest change that meets it. Explain the reason for each new symbol first.
+7. Assemble the full expression. Read it back from the inside out, one choice at a time.
+8. Ask what the expression still cannot capture.
+9. When useful, turn that limitation into the next problem.
 
-**Core rule: no symbol before its reason.**
+Keep the attempt, the failure, and the new requirement together. That is the part the learner can reuse on a different problem. Present the reasoning as one plausible way to discover the idea. Claims about its actual history need separate evidence.
 
-## When to Use
+This approach draws on Toeplitz’s genetic method, Freudenthal’s guided reinvention, and the role of counterexamples in Lakatos’s *Proofs and Refutations*.
 
-- Learner asks what a formula / loss / algorithm *is*, has the prerequisites, lacks the field
-- "Why is it defined this way?", "where does the log / σ / β come from?"
-- Reading a paper's method section to decide what to ablate or how to falsify it
+## Why does supervised fine-tuning use a log?
 
-**Do not use** for axiom systems, syntax, API reference, or anything without a problem-driven history — it turns into storytelling. Do not use under time pressure: it is 3–5× slower than formula-first.
+Suppose we have a prompt \(x\), a desired answer \(y\), and a model that predicts one token at a time. We want a training objective that rewards the model for assigning a high probability to the whole answer.
 
-## The Loop
+The direct calculation multiplies the conditional probabilities of the answer tokens. If all 300 tokens have probability \(1/2\), the product is \(2^{-300}\), about \(4.9 \times 10^{-91}\). A direct product in float32 can round to zero before we even take the log.
 
-```
-①  Scene       what we have, what is missing
-②  Problem     the one concrete thing we cannot do yet
-③  Naive try   the most direct idea                    ┐
-④  Failure     show it breaking, with numbers          │  the engine
-⑤  Need        the failure defines what is missing     ┘
-⑥  Solution    each symbol answers ⑤; state its reason BEFORE writing it
-⑦  Assemble    write the formula; read it right-to-left, one decision per layer
-⑧  Shape       stare at it: what can it NOT express?
-⑨  Next        ⑧ is the next ①
-```
+A logarithm preserves the ordering of positive likelihoods and turns products into sums. Compute each token’s log probability directly and add them. Negate the sum for a minimizer. Average over training examples. In this version, the prompt provides context and only the answer tokens contribute to the loss.
 
-③④⑤ are not optional. Without them ⑥ falls from the sky and cannot transfer to new problems.
+$$
+\mathcal L(\theta) =
+-\mathbb E_{(x,y)\sim\mathcal D}
+\left[\sum_{t=1}^{|y|}
+\log \pi_\theta(y_t \mid x,y_{<t})\right].
+$$
 
-## Example: SFT loss in one pass
+Here the dataset likelihood is the product across examples, so its log is the sum across examples. Taking the mean scales that sum by a fixed positive constant. Taking the log of the *mean probability* would be a different objective.
 
-```
-①  10k (prompt, good answer) pairs + a model that only outputs next-token probabilities
-②  turn them into one differentiable number
-③  maximize P(answer) = product of per-token probabilities
-④  300 tokens × p<1 → ~10⁻⁹⁰ → float underflow → zero gradient
-⑤  need multiplication → addition, without moving the optimum
-⑥  log (monotone, product→sum); minus (optimizers minimize); E over dataset;
-    sum over answer tokens only (do not train on the prompt)
-⑦  L = −E[ Σ_t log π_θ(y_t | x, y_<t) ]   read back: one layer per decision above
-⑧  no slot anywhere for a bad answer; y is human-written → ceiling is human
-⑨  data must become (x, y_w, y_l)  → next loop (Bradley-Terry, reward model …)
-```
+The loss sees a target answer. Where would a rejected answer enter if the data also told us that one response was preferred to another? That question gives us a reason to explore pairwise preference models.
 
-## Reading mode: the reverse checklist
+## When reading a paper
 
-| Ask of any unfamiliar formula | Recovers |
-|---|---|
-| What constraint is this responding to? | ② ⑤ |
-| Drop this term — what breaks? | ⑥ · the paper's key ablation |
-| What was the naive approach, and why not? | ③ ④ · the fair baseline |
-| What can the shape not express? | ⑧ · what would falsify it |
-| Author's stated limits vs. shape-read limits — same? | ⑧ check |
+| Ask | Look for |
+| --- | --- |
+| What constraint does this solve? | The original problem and the requirement it creates |
+| What is the simplest competing approach? | A fair baseline and a case where it fails |
+| What changes if I remove one term? | A prediction for an ablation |
+| Which inputs or outcomes cannot appear in this expression? | A limitation and a possible test |
+| Which limits do the authors state? | Where their claims agree with or exceed the derivation |
 
-## Pacing
+## Keep the lesson moving
 
-- **Default**: pose the question, then answer it yourself. Keep the drive; do not stall waiting.
-- **Productive failure**: at most 1–2 stops per chain where the learner tries first (5–10 min, failing counts). Stopping at every step kills momentum.
-- **Always close with 2–3 retrieval questions** — variants or predictions, never recall. A clean derivation produces the strongest illusion of mastery there is; the questions are the only check.
-- Keep the failed attempts in the text. Do not present only the polished final form.
-- In terminals, put display formulas in `$$ … $$` on their own lines; inline math in Unicode.
+By default, pose the question and answer it. If the learner wants to try first, pause at one or two decisions where a failed attempt would be useful. Show the failed attempt even when giving the full derivation.
 
-## Common Mistakes
-
-| Mistake | Fix |
-|---|---|
-| Formula first, then a symbol-by-symbol table | Delete it. Start at ①. |
-| Skipping ③④⑤ to save time | That is the part that transfers. |
-| Stopping at ⑦ | ⑧ is where research questions come from. |
-| Presenting the reconstruction as history | It is a rational reconstruction; say so if asked. |
-| Trusting "I get it now" | It tracks fluency, not durability. Ask the retrieval questions. |
+For a standalone lesson, close with two or three short predictions or variations that test transfer. During a slide walkthrough, follow the learner’s requested pace and return to the slide after resolving the missing step. Use the interface’s supported display math, with plain-text or Unicode alternatives when needed.

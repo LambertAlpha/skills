@@ -1,6 +1,6 @@
 ---
 name: tikhub-social-research
-description: "Research public social posts via TikHub. Read a public X/Twitter post, search for discussions on X, RedNote or Reddit, look up LinkedIn jobs, or check video captions. For 社媒检索、小红书笔记、推文详情、公开讨论、视频字幕. Includes a read-only Python client with offline previews and explicit billing controls."
+description: "Find and compare public posts, replies, job listings, or video captions using TikHub. Use for “compare posts across platforms”, “社媒检索”, “查小红书笔记”, “看这条推文”, or “找视频字幕”. Previews run offline. Live queries need a key and may cost money."
 ---
 
 # TikHub Social Research

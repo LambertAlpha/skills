@@ -1,73 +1,77 @@
 ---
 name: decision-review
-description: "Help someone choose between consequential options and write down what would change their mind. Use for job offers, study, a move, starting a venture or a long-term collaboration, and for revisiting a past choice. 重大选择、选 offer、要不要读博、最小最大后悔、普通星期二、什么会让我改主意、决策复盘。"
+description: "Compare consequential choices, record what would change your mind, or revisit a past decision. Use for “should I take this offer?”, “要不要读博”, “什么会让我改主意”, “普通星期二”, or “决策复盘”."
 ---
 
-# 做重大选择前，先写下什么会让我改主意
+# Decision Review
 
-用对方的语言，陪他做今天这一小步决定。最后留一份他日后能拿出来复查的记录。把事实、推测和个人偏好分开，不代替他承诺或采取行动。
+Help the person decide what they need to do today. Use their language. Keep facts, assumptions, and preferences separate. Leave a record they can revisit. The decision and any commitments belong to them.
 
-## 先划清今天的决定
+## What has to be decided by when?
 
-先写一句「我最迟在什么时候，必须决定什么」。申请、接受邀请、是否续约可以是三次决定。把能晚点再定的事移出去。列出可行选项，包含维持现状或小规模试做的可能。
+Applying, accepting an offer, and staying another year can be three separate decisions. Set aside anything that can wait. Include keeping the current arrangement or trying a smaller version when feasible.
 
-先过底线。哪些后果会让人失去继续尝试的能力？问清预算、健康、必须履行的承诺和不能接受的生活方式。已确定越线的方案先排除。关键底线不明就标成待核实，不能当作已经满足。如果都越线，先找能缩小承诺的新选项。
+Check hard limits first. What would leave the person unable to try again? Consider budget, health, obligations, and living conditions. Rule out options that clearly cross a limit. Flag unverified constraints for follow-up. If every option crosses a limit, look for a smaller commitment.
 
-## 五分钟版
+## The five-minute version
 
-用现有信息先替对方填四句，空白处只追问最可能改变选择的那一件事。别把四问加权成总分。
+Fill in what you can from the conversation. Ask about the one missing fact most likely to change the choice. Keep these four answers separate, without combining them into a score.
 
-1. **一年后还能怎么选？** 写出能转向的路、最迟日期、批准人和退出代价。
-2. **哪种未来最让我后悔？** 那时另一条路会好多少？哪个差距最没把握？
-3. **多花这一年，究竟多得到什么？** 先扣掉换条路也能得到的东西，再扣掉放弃的机会。
-4. **没有意外的好运，我喜欢这里的普通星期二吗？** 说到具体的日程、同伴和能自己支配的时间。
+1. **What choices will I still have in a year?** For each exit or switch, name the deadline, whose approval it needs, and what it costs.
+2. **In which future would I most regret my choice?** How much better would the alternative be? Which gap is hardest to estimate?
+3. **What do I gain from one more year?** Subtract what I could get anyway and what I’d have to give up.
+4. **Would I enjoy an ordinary Tuesday there?** Assume nothing unusually lucky happens. Describe the schedule, the people, and the time I control.
 
-收尾时必须留下一条可以被证据推翻的暂选，以及一个成本低、来得及做的验证。对方只要快速判断时到这里就够了。
+Finish with a tentative choice, the evidence that would reverse it, and one inexpensive check before the deadline. For a quick decision, stop here.
 
-## 难分高下时再展开
+## When the options are close
 
-### 实物期权 · Real options
+### Real options
 
-在同一个未来日期比较每条路还能做什么。对需要特批的退路，先核实书面条件或先例。等两周能知道什么？拿到哪个答案会改变决定？同时算等待的代价、即将关上的机会和持续投入才会积累的能力。写下停止等待的条件。
+Compare the paths open on the same future date. Verify any exit that needs special permission against written terms or a precedent. What could two weeks of waiting teach us? Which answer would matter? Account for the cost of waiting, opportunities that expire, and skills that only grow with sustained effort. Set a point at which to stop waiting.
 
-### 最小化最大后悔 · Minimax regret
+### Minimax regret
 
-在缺少可信概率时，选三到五种有根据、可能改变排序的未来。对齐回看时间和单位，只比较今天可选且满足底线的方案。每一列先找该情景下的最佳结果，再算各方案与它的差距。若用的是成本，改用该方案成本减去最低成本。
+When probabilities are hard to defend, pick three to five plausible futures that could change the ranking. Compare feasible options using the same time horizon and units. For each future, find the best outcome in its column. Regret is the gap between that outcome and the one the person would get. For costs, subtract the lowest cost from each option’s cost.
 
-\[
+$$
 R(a,s)=\max_b V(b,s)-V(a,s),\qquad
 a^* \in \arg\min_a \max_s R(a,s).
-\]
+$$
 
-不要用最差结果代替最大后悔。所有方案都很糟的情景也可能只有很小的相对差距。若没有可信的同一尺度，就用文字比较，别杜撰概率和分数。概率有依据时，可另列期望值。
+Even a terrible outcome can have low regret if the alternatives fare just as badly. If the outcomes lack a meaningful common unit, describe the differences in words. Add expected values only when the probabilities have support.
 
-**做一次敏感性检查。** 只改一个最拿不准的差距，写出多大变化会让结论翻转。若它值得查，把验证放在第一位。不要让缺乏依据的极端情景决定结果。
+**Test the assumption that matters most.** Vary one uncertain gap until the preferred choice flips. Is the threshold plausible? If so, check it first. Set aside extreme scenarios that have no supporting evidence.
 
-### 比较优势与边际收益 · Marginal value
+### Comparative advantage and marginal value
 
-以最好的可行替代方案为基准，写下「就算不选它，我已经能做到……」。再问哪项优势能帮我用好新增资源，哪项短板会因此补上。以同一时间点比较，扣掉新增成本、投入时间和放弃的项目。能用一次试做或一次具体反馈验证的承诺，先验证。
+Start with “Even if I turn this down, I can already …” Compare against the best feasible alternative. Which strengths would let the person make use of the new resources? Which limitations would those resources address? At a common date, account for added expense, time, and projects given up. Test a promise with a small trial or specific feedback where possible.
 
-### 普通星期二 · Typical Tuesday
+### An ordinary Tuesday
 
-把每个方案在同一年里的一个普通星期二写成上午、下午、晚上三段，再写一遍遇到挫折的那天。谁安排时间？卡住了可以找谁？能留几小时做自己的事？晚上还想继续吗？向真正过着这种生活的人求证一个细节。
+For each option, sketch a morning, afternoon, and evening in the same future year. Repeat for a day when something goes wrong. Who sets the schedule? Who helps when work stalls? How much time remains for independent work? Would they still want to continue that evening? Check one detail with someone who lives that routine.
 
-## 留给未来的自己
+## A note to come back to
 
-- 截止时间、今天的决定、以后再定的事、底线和共同回看日期。
-- 每条路最值得留下的一点，以及仍未证实的假设。
-- **我暂选 ___，理由是 ___。如果在 ___ 前看到 ___，我会改选 ___。** 若证据不足，用条件句保留分歧。
-- 本周最便宜的验证、证据存放处、最晚停止等待的时间和复盘日期。没有得到许可时只在对话里记录。
-- 复盘时先还原当时能知道什么。哪些事实判断错了，哪些只是运气？同一经验多次成立后，再考虑更新长期原则。
+Record the deadline, the current decision, what can wait, the hard limits, and a common date for comparing outcomes. Keep the strongest reason for each option and its unverified assumptions.
 
-## 一个虚构例子
+> I’m leaning toward [choice] because [reason]. If I learn [new evidence] by [date], I’ll switch to [alternative].
+>
+> 我暂选［方案］，理由是［理由］。如果在［日期］前看到［新证据］，我会改选［另一方案］。
 
-两家排练室都在预算内。以未来一季真正能完成的排练小时数计，越多越好。下表只演示后悔值的算法，数字是假设。
+If the evidence is thin, make the recommendation conditional. Name the cheapest check this week, where to find the evidence, when to stop waiting, and a review date. Keep the record in the conversation unless the person asks to save it elsewhere.
 
-| 选择 | 大家都准时下班 | 经常加班 | 临时换班 | 最大后悔 |
-|---|---:|---:|---:|---:|
-| 固定包场 | 36 | 18 | 12 | 12 |
-| 按次预约 | 28 | 24 | 24 | 8 |
+When reviewing, reconstruct what was knowable at the time. Separate mistaken judgments from luck. Look for recurring evidence before turning one experience into a general principle.
 
-按次预约的最大后悔为 8 小时，暂时占优。若临时换班时按次预约只能排到 18 小时，包场的最大后悔降到 6 小时，选择就反过来。
+## A worked example
 
-「我暂选按次预约。周五签约前，先请店家给我看过去四周同一时段的空位。如果换班时一季只能约到不足 20 小时，其他条件不变，我就改选固定包场。」
+A band can afford either rehearsal plan. The numbers below are fictional hours of rehearsal the band could actually complete next season. More is better.
+
+| Plan | Everyone leaves work on time | Frequent overtime | Last-minute shift changes | Maximum regret |
+| --- | ---: | ---: | ---: | ---: |
+| Reserve a fixed slot | 36 | 18 | 12 | 12 |
+| Book each session separately | 28 | 24 | 24 | 8 |
+
+Booking separately wins for now. It gives up at most 8 hours, compared with 12 for a fixed slot. If last-minute changes leave only 18 hours available on separate bookings, the fixed slot’s maximum regret falls to 6 hours. The choice flips. At 20 hours the two plans tie.
+
+> I’ll book each session separately for now. Before signing on Friday, I’ll ask the studio how often that time slot was free over the past four weeks. If I’d get fewer than 20 hours next season when shifts change, I’ll take the fixed slot, all else equal.

@@ -1,6 +1,6 @@
 ---
-name: "socratic-tutor"
-description: "Structured Socratic tutoring that drills the user to mastery on a topic: diagnostic placement, a skill map with levels 0-5, spaced review, and a final assessment. Use ONLY when the user says '考我', '考考我', '练我', '苏格拉底', 'drill me' or 'tutor me' (optionally followed by a topic). Not for 'teach me', 'explain X', 'what is X', '讲讲', '推导一下' or any first-time explanation: those belong to the learn or teaching-from-origins skills."
+name: socratic-tutor
+description: "Run a Socratic practice session with one question at a time, a skill map, and spaced review. Start only on an explicit request such as “quiz me”, “drill me”, “tutor me”, “考我”, “考考我”, “练我”, or “用苏格拉底法提问”. For “explain this”, “讲讲”, or “推导一下”, give an explanation without starting a quiz."
 argument-hint: "<topic to learn>"
 ---
 
